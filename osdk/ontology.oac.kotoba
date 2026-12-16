@@ -1,0 +1,137 @@
+; Pure Kotoba S-form Companion Ontology for com-junkawasaki/office-causal
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology com.junkawasaki.officecausal.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
+  (:authority "com-junkawasaki/office-causal")
+  (:iri-base "https://itonami.cloud/ns/office-causal#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :office-causal/OfficeDocument
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :office-causal/entityId)
+    (:required [:office-causal/entityId :office-causal/fileName :office-causal/format :office-causal/fileSizeBytes :office-causal/uploadedAt :office-causal/isProcessed])
+    (:invariant "Every OfficeDocument must have a valid format (pptx, xlsx, or docx) and a non-empty fileName.")
+    (:meaning "Source artifact that encapsulates structured document content in Office Open XML format."))
+
+  (class :office-causal/CausalNode
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :office-causal/entityId)
+    (:required [:office-causal/entityId :office-causal/dataId :office-causal/nodeType :office-causal/label :office-causal/embeddingVector :office-causal/confidence])
+    (:invariant "Every CausalNode must carry a stable dataId; every CausalEdge must reference exactly two CausalNodes.")
+    (:meaning "Base concept for nodes and edges that participate in the typed causal graph."))
+
+  (class :office-causal/CausalEdge
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :office-causal/entityId)
+    (:required [:office-causal/entityId :office-causal/edgeType :office-causal/weight :office-causal/sourceNodeId :office-causal/targetNodeId :office-causal/isVerified])
+    (:invariant "A TensorNetwork must have nodeCount >= 1 and edgeCount >= 0.")
+    (:meaning "Structural abstraction representing the graph as a tensor network for visualization and analysis."))
+
+  (class :office-causal/TensorNetwork
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :office-causal/entityId)
+    (:required [:office-causal/entityId :office-causal/networkName :office-causal/nodeCount :office-causal/edgeCount :office-causal/density :office-causal/generatedAt])
+    (:invariant "An AnalysisRun must transition through statuses in order: pending → running → completed or failed.")
+    (:meaning "Encapsulates the lifecycle of an LLM-driven causal analysis run."))
+
+  (class :office-causal/AnalysisRun
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :office-causal/entityId)
+    (:required [:office-causal/entityId :office-causal/runStatus :office-causal/modelTier :office-causal/hypothesisCount :office-causal/startedAt :office-causal/completedAt])
+    (:invariant "A CausalHypothesis must have confidence in [0, 1] and cannot be adjudicated before its producing run is completed.")
+    (:meaning "Represents a causal hypothesis produced by the agent, subject to adjudication."))
+
+  (class :office-causal/CausalHypothesis
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :office-causal/entityId)
+    (:required [:office-causal/entityId :office-causal/hypothesisText :office-causal/confidence :office-causal/isAdjudicated :office-causal/adjudicationScore])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A causal hypothesis produced by the LLM agent during analysis, linking observed effects to potential causes within the document graph."))
+
+  (relation :office-causal/documentContainsNode
+    (:from :office-causal/OfficeDocument)
+    (:to :office-causal/CausalNode)
+    (:foreign-key :office-causal/entityId))
+
+  (relation :office-causal/edgeLinksNodes
+    (:from :office-causal/CausalEdge)
+    (:to :office-causal/CausalNode)
+    (:foreign-key :office-causal/entityId))
+
+  (relation :office-causal/documentYieldsNetwork
+    (:from :office-causal/OfficeDocument)
+    (:to :office-causal/TensorNetwork)
+    (:foreign-key :office-causal/entityId))
+
+  (relation :office-causal/runProducesHypothesis
+    (:from :office-causal/AnalysisRun)
+    (:to :office-causal/CausalHypothesis)
+    (:foreign-key :office-causal/entityId))
+
+  (cross-relation :office-causal/officeCausalToRepositoryAnchor
+    (:from :office-causal/OfficeDocument)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :office-causal/repositoryAnchorId))
+
+  (cross-relation :office-causal/officeCausalToCanonicalParent
+    (:from :office-causal/OfficeDocument)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :office-causal/canonicalTargetId))
+
+  (action :office-causal/ingest-ooxml-document
+    (:target :office-causal/OfficeDocument)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new OOXML document artifact (pptx/xlsx/docx) into the ontology for causal graph extraction."))
+
+  (action :office-causal/extract-causal-nodes
+    (:target :office-causal/CausalNode)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Parse an OfficeDocument into typed CausalNodes with stable data-id and meta annotations via the OOXML pipeline."))
+
+  (action :office-causal/verify-causal-edge
+    (:target :office-causal/CausalEdge)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run the LLM agent to verify or reject a proposed causal edge between two CausalNodes."))
+
+  (action :office-causal/generate-tensor-network
+    (:target :office-causal/TensorNetwork)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Build a tensor network representation from the causal graph of a given OfficeDocument."))
+
+  (action :office-causal/launch-analysis-run
+    (:target :office-causal/AnalysisRun)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Start a new LangGraph.js causal-analysis agent run against a document's causal graph."))
+
+  (action :office-causal/adjudicate-hypothesis
+    (:target :office-causal/CausalHypothesis)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Score and adjudicate a causal hypothesis using the eval pipeline (gold set comparison, stability checks)."))
+
+)

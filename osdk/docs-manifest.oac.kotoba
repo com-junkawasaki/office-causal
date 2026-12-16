@@ -1,0 +1,66 @@
+; Markdown Documentation OaC Manifest for com-junkawasaki/office-causal
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology com.junkawasaki.officecausal.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "com-junkawasaki/office-causal")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 9)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.ja.md")
+    (:md/role :doc)
+    (:md/bytes 37772)
+    (:md/sha256 "9ddd2f7818119c6ff8eb715d8b2ec2be8cbc9d28ba8ab6f196d94a7395eef527"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 16035)
+    (:md/sha256 "5c6aa02ee5e80c9c1215892393a252fdfdbd88f608439ec125dbdb34a246a504"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/adr/0001-causal-graph-ir.md")
+    (:md/role :adr)
+    (:md/bytes 3779)
+    (:md/sha256 "8b9ddfbd5777994d4e118fb77978293a233b7e66bfe407435dc5469b0fea7837"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/adr/0002-local-embeddings.md")
+    (:md/role :adr)
+    (:md/bytes 3702)
+    (:md/sha256 "7d1ce1f715ce813a3532d0ff14213cf440f68961f4dd6ec34a8386d7085e3abc"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "docs/adr/0003-edge-llm-tiering.md")
+    (:md/role :adr)
+    (:md/bytes 3771)
+    (:md/sha256 "49d125308646d2b24611f98727ba58afc20e8bfabea1401043a7ed145ee818f7"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "docs/adr/0004-ooxml-embedding.md")
+    (:md/role :adr)
+    (:md/bytes 3514)
+    (:md/sha256 "fbcf4b97ec1ebead89ad80d8da59832b435fdae7de48295da9f978d8fc60b651"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "docs/adr/0005-tensor-network.md")
+    (:md/role :adr)
+    (:md/bytes 4004)
+    (:md/sha256 "81567f0c4d28c9be8f347eb651b386688853ac3cd895fc9f4b91a39505c63bb1"))
+
+  (instance :gov/DocumentationArtifact :md/doc-8
+    (:md/path "docs/adr/0006-browser-demo-stack.md")
+    (:md/role :adr)
+    (:md/bytes 3555)
+    (:md/sha256 "9a2f99e94f41b373ec6460a4f6b5ed4adea1977dd4a58251fc055dad94d7aa3a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-9
+    (:md/path "eval/RESULTS.md")
+    (:md/role :doc)
+    (:md/bytes 5827)
+    (:md/sha256 "4aa65f0ecb0c9a4bd97b8ad4900ca4a04804c7bab2204150904db216f22a7a61"))
+
+)
