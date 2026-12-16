@@ -1,0 +1,98 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.com-junkawasaki-office-causal-v1",
+  "ontologyApiName": "comJunkawasakiOfficeCausal",
+  "ontologySha256": "79f53134e539b814bbd39ec7029b39c8e2d17ad4bf6956a2ba068c84d4337a11",
+  "ontologyMetadataSha256": "7fcc73d6041748907dbc5fca512532534b5311eeef0fe2b90c8ce66e2d58254b",
+  "sdkTreeSha256": "725670947bfbc4054b4cd34786386ff621c60f54f0f263bacf09c44a7a862559",
+  "fileCount": 22,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "d42aa562c2e38acbeeca5b929549c7ecd07230f26ebf2b0ac1454bc801c250d6"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "a73abceac977faf167fdbf488dff6147a2a953031a9124439fbc549ebd83af81"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "6c22f241ea1bc3417f06a2773a634d91c8178e3bb3f2174e2f852366c4b6dd15"
+    },
+    {
+      "path": "sdk/ontology/actions/adjudicateHypothesis.ts",
+      "sha256": "a719373929eb5f7aeddf984749b1208c1a5794c008ecc21b4cc8db8e9c05aa6f"
+    },
+    {
+      "path": "sdk/ontology/actions/extractCausalNodes.ts",
+      "sha256": "75f3e482c11261f90c761a6dd43c9ee020c559251aa3a7964bb2c9e8e973ecf4"
+    },
+    {
+      "path": "sdk/ontology/actions/generateTensorNetwork.ts",
+      "sha256": "ac9ddcb18f7931fc272fe9827b112aed0fb156fe09f0cc1dc65d63c162f96cf1"
+    },
+    {
+      "path": "sdk/ontology/actions/ingestOoxmlDocument.ts",
+      "sha256": "cd5cbd7baf6104c76e2bb6df1c6e963e1a49aa9deb8cbc866a4622ec2e5c4ec1"
+    },
+    {
+      "path": "sdk/ontology/actions/launchAnalysisRun.ts",
+      "sha256": "e8d79a295011fd1de2dd8adfb82df1bfe93f773f01da76280c290cbc71b9b340"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyCausalEdge.ts",
+      "sha256": "fe323992d2d3627d45776ad8987457da927b070aa49d91eeabc7473254956910"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "b56f23a81be5eb685de1446f072e4f374dca328d21b0402ea842eaa49614c657"
+    },
+    {
+      "path": "sdk/ontology/objects/AnalysisRun.ts",
+      "sha256": "189995f794a44906d1cceb049e2638efb39f5e481245bbcb598c4af7836af5f7"
+    },
+    {
+      "path": "sdk/ontology/objects/CausalEdge.ts",
+      "sha256": "252a48d0bbcad99e09f1466fc64c7c92b776e128336e014c212f77f993de7a77"
+    },
+    {
+      "path": "sdk/ontology/objects/CausalHypothesis.ts",
+      "sha256": "e9950a0b98b9412f2d1a758778a663ee2e63cf99710ceb3d8edf41bc720b3112"
+    },
+    {
+      "path": "sdk/ontology/objects/CausalNode.ts",
+      "sha256": "c5a7f6e503692d5aec93d346b7b400a6208c73fbb4890e396b9451a26852b758"
+    },
+    {
+      "path": "sdk/ontology/objects/OfficeDocument.ts",
+      "sha256": "14beb751d24208ec01d10e3378ea4f78c25330fa5012387199b40e1c494f38c9"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "1df855c83ed7273772237976dad2d8943e3a478b3c04966fe4ea7391bd6b4db1"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "2de262dc1845a4438aaf5fd960322291041039d58b81e0b0bbfc7142ab23617b"
+    },
+    {
+      "path": "sdk/ontology/objects/TensorNetwork.ts",
+      "sha256": "5c8cc4217d42e5c7d53dbc2bf0e7aa15cd795e930652c7e322b802335b0c5845"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
